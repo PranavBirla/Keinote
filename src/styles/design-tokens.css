@@ -1,0 +1,38 @@
+:root {
+  /* Core Palette */
+  --background: #F7F5EF;
+  --surface: #EEEAE1;
+  --porcelain: #FCFBF8;
+  --champagne: #D8C5A5;
+  --taupe: #A69A87;
+  --text-primary: #49443D;
+  --text-secondary: #918A80;
+  --border: #DCD9D1;
+  --glass: rgba(255, 255, 255, 0.55);
+
+  /* Extended Semantic Tokens */
+  --glass-elevated: rgba(252, 251, 248, 0.72);
+  --glass-border: rgba(220, 217, 209, 0.75);
+  --glass-shadow: 0 8px 32px rgba(73, 68, 61, 0.06), 0 1px 3px rgba(73, 68, 61, 0.04);
+  --champagne-soft: rgba(216, 197, 165, 0.28);
+  --champagne-glow: rgba(216, 197, 165, 0.45);
+  --graphite-key: #2F2B26;
+  --graphite-key-top: #3C3731;
+  --graphite-key-pressed: #23201C;
+  --porcelain-pressed: #F1EDE4;
+  --recording-accent: #B86B5E;
+  --recording-soft: rgba(184, 107, 94, 0.14);
+
+  /* Typography */
+  --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  /* Transitions */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}

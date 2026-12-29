@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+@import "tailwindcss";
+@import "./design-tokens.css";
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  button {
+    font-family: var(--font-body);
+    cursor: pointer;
+  }
+
+  /* Subtle custom scrollbar for piano navigation */
+  ::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: var(--radius-pill);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--taupe);
+  }
+}
+
+/* Glassmorphism surfaces */
+.glass-panel {
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-panel-elevated {
+  background: var(--glass-elevated);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 16px 48px rgba(73, 68, 61, 0.09), 0 2px 6px rgba(73, 68, 61, 0.04);
+}
+
+/* Porcelain marble white key surface */
+.key-white {
+  background-color: var(--porcelain);
+  background-image:
+    radial-gradient(ellipse at 20% 25%, rgba(255, 255, 255, 0.85) 0%, transparent 55%),
+    linear-gradient(125deg, transparent 0%, rgba(166, 154, 135, 0.055) 28%, transparent 42%, rgba(166, 154, 135, 0.045) 68%, transparent 85%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(238, 234, 225, 0.35) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(166, 154, 135, 0.14),
+    0 3px 6px rgba(73, 68, 61, 0.08),
+    0 1px 2px rgba(73, 68, 61, 0.06);
+  transition: transform 80ms var(--ease-calm), box-shadow 80ms var(--ease-calm), background-color 80ms ease;
+}
+
+.key-white:hover:not(.key-white--active) {
+  background-color: #FFFFFF;
+}
+
+.key-white--active {
+  background-color: var(--porcelain-pressed);
+  background-image:
+    linear-gradient(180deg, rgba(216, 197, 165, 0.24) 0%, rgba(216, 197, 165, 0.12) 100%);
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 5px rgba(73, 68, 61, 0.12),
+    0 1px 2px rgba(73, 68, 61, 0.06);
+}
+
+/* Graphite marble black key surface */
+.key-black {
+  background-color: var(--graphite-key);
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, transparent 35%, rgba(255, 255, 255, 0.04) 60%, transparent 100%),
+    linear-gradient(180deg, var(--graphite-key-top) 0%, var(--graphite-key) 84%, #1E1B18 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.14),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.4),
+    0 4px 8px rgba(35, 32, 28, 0.28),
+    0 1px 3px rgba(35, 32, 28, 0.2);
+  transition: transform 70ms var(--ease-calm), box-shadow 70ms var(--ease-calm), background-color 70ms ease;
+}
+
+.key-black--active {
+  background-color: var(--graphite-key-pressed);
+  background-image:
+    linear-gradient(180deg, #2B2723 0%, #1F1C19 100%);
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 2px rgba(216, 197, 165, 0.22),
+    0 1px 3px rgba(35, 32, 28, 0.25);
+}
+
+/* Gentle recording pulse */
+@keyframes calm-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+.animate-calm-pulse {
+  animation: calm-pulse 1.8s ease-in-out infinite;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keinote display wordmark — Instrument Serif is reserved for the brand only. */
+.keinote-wordmark {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), color 260ms ease;
+  cursor: pointer;
+}
+.keinote-wordmark:hover { transform: translateY(-2px) scale(1.015); color: #766653; }
+.keinote-wordmark:active, .keinote-wordmark.is-playing { transform: translateY(1px) scale(0.985); color: #8B765B; }
+
+/* Opaque, softly blurred overlays for readable dialogs. */
+.glass-panel-elevated {
+  background: rgba(252, 251, 248, 0.96);
+  backdrop-filter: blur(28px) saturate(118%);
+  -webkit-backdrop-filter: blur(28px) saturate(118%);
+  border: 1px solid rgba(220, 217, 209, 0.94);
+  box-shadow: 0 24px 72px rgba(45, 40, 33, 0.2), 0 4px 14px rgba(45, 40, 33, 0.08);
+}
